@@ -1108,9 +1108,7 @@ sub encrypt_disk {
 # other methods would.
 sub imedium_has_property {
     my ($IMedium, $property) = @_;
-    my @properties = IMedium_getProperties($IMedium, undef); # Note, SDK states second parameter is ignored
-    my %props = map { $_ => 1 } @properties; # convert to hash
-    return (exists($props{$property}));
+    return scalar grep { $_ eq $property } IMedium_getProperties($IMedium, undef); # Note, SDK states second parameter is ignored
 }
 
 # Set sensitivity based on connection state
