@@ -360,7 +360,7 @@ sub show_dialog_exportappl {
 
         if (imedium_has_property($$attach{medium}, 'CRYPT/KeyStore')) {
             my $keyid = IMedium_getProperty($$attach{medium}, 'CRYPT/KeyId');
-            if (!$used_key_ids{$keyid}) {
+            if (!exists $used_key_ids{$keyid}) {
                 my $passwd = show_dialog_decpasswd($$attach{medium}, $keyid);
                 if ($passwd) { $used_key_ids{$keyid} = $passwd; }
                 else { return; }
