@@ -27,6 +27,7 @@ Usage:
     -H <host> : Automatically connect to this virtualbox host
     -u <user> : Connect using this username. If omitted an empty username is assumed. Only useful with -H
     -p <pass> : Connect using this password. If omitted an empty password is assumed. Only useful with -H
+                WARNING: The use of -p may expose your password in process and history lists. USE WITH CAUTION
 USAGE
     exit 0;
 }
