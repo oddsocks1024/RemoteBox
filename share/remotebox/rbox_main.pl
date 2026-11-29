@@ -1055,19 +1055,20 @@ sub get_all_media {
 sub get_session {
     my ($IMachine) = @_;
     my $ISession = IWebsessionManager_getSessionObject($gui{websn});
+    my $lockstate = IMachine_getSessionState($IMachine);
     my %state = (Lock     => 'None',
                  Type     => 'None',
                  IMachine => 0,
                  ISession => 0);
 
-    if (IMachine_getSessionState($IMachine)  eq 'Unlocked') {
+    if ($lockstate  eq 'Unlocked') {
         IMachine_lockMachine($IMachine, $ISession, 'VM');
         $state{Lock} = 'VM';
         $state{Type} = ISession_getType($ISession);
         $state{IMachine} = ISession_getMachine($ISession);
         $state{ISession} = $ISession;
     }
-    elsif (IMachine_getSessionState($IMachine)  eq 'Locked') {
+    elsif ($lockstate  eq 'Locked') {
         # Theoretically we shouldn't return a writelock here because it should have already been locked
         IMachine_lockMachine($IMachine, $ISession, 'Shared');
         $state{Lock} = 'Shared';
