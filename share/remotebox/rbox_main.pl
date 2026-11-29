@@ -1185,11 +1185,10 @@ sub screenshot {
             my ($w, $h, $d, $ox, $oy) = IDisplay_getScreenResolution($IDisplay, 0);
             if (my $rawscreenshot = IDisplay_takeScreenShotToArray($IDisplay, 0, $w, $h, 'PNG')) {
                 my $screenshot = decode_base64($rawscreenshot);
-                if (open(SHOT, '>', $filename)) {
-                    binmode SHOT; # Not normally needed for UNIX, but more portable
-                    print SHOT $screenshot;
-                    close(SHOT);
-                    addrow_msg_log("Saved screenshot of $$gref{Name} as $filename.");
+                if (open(my $fh , '>:raw', $filename)) {
+                    addrow_msg_log("Saving screenshot of $$gref{Name} as $filename");
+                    print {$fh} $screenshot or addrow_msg_log("Warning: Failed to save screenshot of $$gref{Name} as $filename");
+                    close($fh);
                 }
                 else { addrow_msg_log("Warning: Failed to save screenshot of $$gref{Name} as $filename"); }
             }
@@ -1213,14 +1212,13 @@ sub screenshot_to_icon {
         if (my $rawicon = IDisplay_takeScreenShotToArray($IDisplay, 0, 32, 32, 'PNG')) {
             mkdir($gui{THUMBDIR}, 0755) unless (-e $gui{THUMBDIR});
             my $icon = decode_base64($rawicon);
-            if (open(ICON, '>', "$gui{THUMBDIR}/$$gref{Uuid}.png")) {
-                binmode ICON; # Not normally needed for UNIX, but more portable
-                print ICON $icon;
-                close(ICON);
-                addrow_msg_log("Set screenshot as icon for $$gref{Name}");
+            if (open(my $fh, '>:raw', "$gui{THUMBDIR}/$$gref{Uuid}.png")) {
+                addrow_msg_log("Setting screenshot as icon for $$gref{Name}");
+                print {$fh} $icon or addrow_msg_log("Warning: Failed to save the icon for $$gref{Name}");
+                close($fh); 
                 fill_list_guest();
             }
-            else { addrow_msg_log("Warning: Could not save the icon for $$gref{Name}"); }
+            else { addrow_msg_log("Warning: Failed to save the icon for $$gref{Name}"); }
         }
         else { show_err_msg('noscreenshot', 0); }
     }
