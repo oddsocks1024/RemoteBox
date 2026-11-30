@@ -141,12 +141,10 @@ sub disp_cap_mode {
 
 # Send the display capture options
 sub disp_cap_send_opts {
-    my $cap_optstr = '';
+    return unless $vmc{SessionType} eq 'WriteLock';
 
-    foreach my $key (keys(%cap_opts)) { $cap_optstr .= sprintf('%s=%s,', $key, $cap_opts{$key}); }
-
-    chop($cap_optstr); # VM doesn't seem strict, but JIC strip trailing ,
-    IRecordingScreenSettings_setOptions($vmc{IRecordingScreenSettings}, $cap_optstr) if ($vmc{SessionType} eq 'WriteLock');
+    my $cap_optstr = join(',', map { "$_=$cap_opts{$_}" } keys %cap_opts);
+    IRecordingScreenSettings_setOptions( $vmc{IRecordingScreenSettings}, $cap_optstr );
 }
 
 1;
