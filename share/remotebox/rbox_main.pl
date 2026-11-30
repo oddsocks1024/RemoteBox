@@ -162,8 +162,7 @@ sub show_dialog_connect {
             my $ver = IVirtualBox_getVersion($gui{websn});
 
             if (!$ver) {
-                # FIXME
-                show_err_msg('connect', 0, "asasasasasas ($url)");
+                show_err_msg('connect', 0, "Could not determine the version of VirtualBox ($url)");
                 virtualbox_logoff();
             }
             else {
