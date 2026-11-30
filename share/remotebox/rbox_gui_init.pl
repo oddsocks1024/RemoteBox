@@ -4193,30 +4193,6 @@ sub sb_time_s_out {
     return 1;
 }
 
-# FIXME not actually used
-# Adds appropriate units to a spinbox when specifying percent
-sub spinbox_pc_out {
-    my ($widget) = @_;
-    my $adjustment = $widget->get_adjustment();
-    my $adjval = int($adjustment->get_value());
-    $widget->set_text($adjval . '%');
-    return 1;
-}
-
-# FIXME not actually used
-# Handles a percent when specified in a spinbox
-sub spinbox_pc_in {
-    my ($widget) = @_;
-    my $txt = $widget->get_text();
-
-    if ($txt =~ m/\%/) {
-        $txt =~ s/[^\d.]//g; # Strip all except digits and .
-        $widget->get_adjustment->set_value(int($txt));
-    }
-
-    return 0;
-}
-
 # Creates an optionally filled liststore, filled if $cols exists
 sub gui_new_lstore {
     my ($coldef, $cols, $data) = @_;
