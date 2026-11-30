@@ -123,19 +123,8 @@ sub disp_cap_mode {
     my ($widget) = @_;
     my $mode = getsel_combo($widget, 1);
 
-    if ($mode eq 'video') {
-        $cap_opts{vc_enabled}='true';
-        $cap_opts{ac_enabled}='false';
-    }
-    elsif ($mode eq 'audio') {
-        $cap_opts{vc_enabled}='false';
-        $cap_opts{ac_enabled}='true';
-    }
-    else { # Anything else will be Video & Audio
-        $cap_opts{vc_enabled}='true';
-        $cap_opts{ac_enabled}='true';
-    }
-
+    $cap_opts{vc_enabled} = ($mode ne 'audio') ? 'true' : 'false';
+    $cap_opts{ac_enabled} = ($mode ne 'video') ? 'true' : 'false';
     disp_cap_send_opts();
 }
 
