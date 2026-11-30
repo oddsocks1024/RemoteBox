@@ -3,7 +3,7 @@ use strict;
 use warnings;
 our (%gui, %vmc);
 
-# Lots of options are set via the captureoptions string (, separated). When
+# Lots of options are set via the capture options string (, separated). When
 # setting the string we need to ensure all options we pulled in get set,
 # because VB overwrites the string entirely with the one we send. So options
 # may get lost otherwise.
@@ -12,7 +12,7 @@ my %cap_opts;
 sub init_edit_disp_capture {
     set_pointer($gui{d}{Edit}{dialog}, 'watch');
     my $cap_optstr = IRecordingScreenSettings_getOptions($vmc{IRecordingScreenSettings});
-    undef(%cap_opts); # We must clear the hash each time as old options from a pervious edit might get left
+    %cap_opts = (); # We must clear the hash each time as old options from a previous edit might get left
 
     # VB has implied defaults for options that are NOT explicit. We'll make them
     # explicit here for easier processing. they will be overwritten by the parsing
@@ -93,9 +93,9 @@ sub disp_cap_audio_quality {
     disp_cap_send_opts();
 }
 
-# The the location of the video/audio capture file
+# The tlocation of the video/audio capture file
 sub disp_cap_path {
-    # Avoid triggering if not in WriteLock mode. Cannot be changed when guest is running. API automatically apends the file extension
+    # Avoid triggering if not in WriteLock mode. Cannot be changed when guest is running. API automatically appends the file extension
     IRecordingScreenSettings_setFilename($vmc{IRecordingScreenSettings}, $gui{d}{Edit}{entryDispRecordingpath}->get_text()) if ($vmc{SessionType} eq 'WriteLock');
     return 0;
 }
@@ -118,7 +118,7 @@ sub disp_cap_size {
     }
 }
 
-# Sets the recording mode. (ie Video+Audio, Video Only, Audo Only)
+# Sets the recording mode. (ie Video+Audio, Video Only, Audio Only)
 sub disp_cap_mode {
     my ($widget) = @_;
     my $mode = getsel_combo($widget, 1);
