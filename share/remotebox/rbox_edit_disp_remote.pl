@@ -47,7 +47,7 @@ sub disp_rem_ports {
     return 0;
 }
 
-# Addresses to bind to explicitylu
+# Addresses to bind to explicitly
 sub disp_rem_bind {
     my $address = strim($gui{d}{Edit}{entryDispBind}->get_text());
     IVRDEServer_setVRDEProperty($vmc{IVRDEServer}, 'TCP/Address', $address); # Null means delete
