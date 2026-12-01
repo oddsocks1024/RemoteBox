@@ -7,10 +7,11 @@ our (%gui, %vmc);
 sub init_edit_disp_screen() {
     set_pointer($gui{d}{Edit}{dialog}, 'watch');
     my $vhost = vhost();
+    my $graphics_ctr = IGraphicsAdapter_getGraphicsControllerType($vmc{IGraphicsAdapter});
 
-    if (IGraphicsAdapter_getGraphicsControllerType($vmc{IGraphicsAdapter}) eq 'Null') { $gui{d}{Edit}{cboxDispController}->set_active(0); }
-    elsif (IGraphicsAdapter_getGraphicsControllerType($vmc{IGraphicsAdapter}) eq 'VBoxVGA') { $gui{d}{Edit}{cboxDispController}->set_active(1); }
-    elsif (IGraphicsAdapter_getGraphicsControllerType($vmc{IGraphicsAdapter}) eq 'VMSVGA') { $gui{d}{Edit}{cboxDispController}->set_active(2); }
+    if ($graphics_ctr eq 'Null') { $gui{d}{Edit}{cboxDispController}->set_active(0); }
+    elsif ($graphics_ctr eq 'VBoxVGA') { $gui{d}{Edit}{cboxDispController}->set_active(1); }
+    elsif ($graphics_ctr eq 'VMSVGA') { $gui{d}{Edit}{cboxDispController}->set_active(2); }
     else { $gui{d}{Edit}{cboxDispController}->set_active(3); }
 
     $gui{d}{Edit}{sbDispMemory}->set_range($$vhost{minguestvram}, $$vhost{maxguestvram});
