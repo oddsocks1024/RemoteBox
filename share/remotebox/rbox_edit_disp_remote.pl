@@ -43,6 +43,9 @@ sub disp_rem_timeout {
 # TCP Ports to use for the RDP / VNC server
 sub disp_rem_ports {
     my $ports = $gui{d}{Edit}{entryDispPort}->get_text();
+    $ports =~ s/-+/-/g;
+    $ports =~ s/,+/,/g;
+    $ports =~ s/(?<!\d)[,-]|[,-](?!\d)//g;
     IVRDEServer_setVRDEProperty($vmc{IVRDEServer}, 'TCP/Ports', $ports) if ($ports);
     return 0;
 }
