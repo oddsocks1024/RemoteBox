@@ -53,7 +53,7 @@ sub show_dialog_edit {
             my $snapcount = IMachine_getSnapshotCount($vmc{IMachine});
             if ($snapcount) {
                 $gui{d}{Edit}{entryGenSnapfolder}->set_sensitive(0);
-                $gui{d}{Edit}{entryGenSnapfolder}->set_sensitive(0);
+                $gui{d}{Edit}{buttonGenSnapfolder}->set_sensitive(0);
             }
             else {
                 $gui{d}{Edit}{entryGenSnapfolder}->set_sensitive(1);
