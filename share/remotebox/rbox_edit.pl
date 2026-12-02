@@ -216,16 +216,16 @@ sub show_dialog_edit {
         elsif ($page == 6) { edit_io_tabchanged($gui{d}{Edit}{notebookIOPorts}, 0, $gui{d}{Edit}{notebookIOPorts}->get_current_page()); } # Setup initial tab as it'll already be open
         elsif ($page == 7) {
             # There's no notebook on the page to cache, cache it here
-            if (!$pagecache{net}{0}) {
+            if (!$pagecache{usb}{0}) {
                 init_edit_usb();
-                $pagecache{net}{0} = 1;
+                $pagecache{usb}{0} = 1;
             }
         }
         elsif ($page == 8) {
             # There's no notebook on the page to cache, cache it here
-            if (!$pagecache{net}{0}) {
+            if (!$pagecache{shared}{0}) {
                 init_edit_shared();
-                $pagecache{net}{0} = 1;
+                $pagecache{shared}{0} = 1;
             }
         }
     }

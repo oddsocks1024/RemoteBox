@@ -5,6 +5,8 @@
 - Fixed duplicate menu warning (Thanks denis-ftc-denisov and David Guru)
 - Fixed regression, when setting the snapshot folder manually the contents
   wouldn't save due to blocking a signal instead of unblocking
+- Fixed a caching issue when editing guest settings. The caching for USB and
+  Shared Folders were incorrectly based on the networking settings cache
 - Improved native Windows Support - (Thanks denis-ftc-denisov)
 
 
