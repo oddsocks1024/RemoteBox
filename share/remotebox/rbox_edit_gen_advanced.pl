@@ -26,7 +26,7 @@ sub init_edit_gen_advanced {
     $gui{d}{Edit}{entryGenSnapfolder}->signal_handler_block($signal{Edit_entryGenSnapfolder_focus});
     $gui{d}{Edit}{entryGenSnapfolder}->set_text(IMachine_getSnapshotFolder($vmc{IMachine}));
     $gui{d}{Edit}{entryGenSnapfolder}->signal_handler_unblock($signal{Edit_entryGenSnapfolder_activate});
-    $gui{d}{Edit}{entryGenSnapfolder}->signal_handler_block($signal{Edit_entryGenSnapfolder_focus});
+    $gui{d}{Edit}{entryGenSnapfolder}->signal_handler_unblock($signal{Edit_entryGenSnapfolder_focus});
     set_pointer($gui{d}{Edit}{dialog});
 }
 

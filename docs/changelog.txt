@@ -3,6 +3,8 @@
 - Fixed: In VB 7.2.6 RDP extension name changed. Use new extension name to fix
   extension pack not installed errors
 - Fixed duplicate menu warning (Thanks denis-ftc-denisov and David Guru)
+- Fixed regression, setting the snapshot folder manually the contents wouldnt
+  save due to blocking a signal instead of unblocking
 - Improved native Windows Support - (Thanks denis-ftc-denisov)
 
 
