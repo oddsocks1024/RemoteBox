@@ -29,7 +29,6 @@ sub show_dialog_edit {
         $vmc{IHost} = IVirtualBox_getHost($gui{websn});
         $vmc{Name} = $$gref{Name};
         $vmc{SessionType} = $$sref{Type};
-        edit_tabchanged($gui{d}{Edit}{notebook}, 0, $gui{d}{Edit}{notebook}->get_current_page()); # Setup initial tab
         addrow_msg_log('Guest settings retrieved');
         busy_window($gui{d}{Main}{win}, 0);
 
@@ -110,6 +109,9 @@ sub show_dialog_edit {
             $gui{d}{Edit}{radioUSB2}->set_sensitive(0);
             $gui{d}{Edit}{radioUSB3}->set_sensitive(0);
         }
+        
+        # Setup initial tab
+        edit_tabchanged($gui{d}{Edit}{notebook}, 0, $gui{d}{Edit}{notebook}->get_current_page()); 
 
         # Extradata doesn't get discarded on a cancel so we backup here and manually restore.
         my $floppya = IMachine_getExtraData($vmc{IMachine}, 'VBoxInternal/Devices/i82078/0/LUN#0/Config/Type');
@@ -139,7 +141,7 @@ sub show_dialog_edit {
                                 next if ($$attach{type} ne 'HardDisk');
 
                                 if (imedium_has_property($$attach{medium}, 'CRYPT/KeyStore')) {
-                                    # Disk is already encryped, so see if we can re-encrypt it
+                                    # Disk is already encrypted, so see if we can re-encrypt it
                                     my $keyid = IMedium_getProperty($$attach{medium}, 'CRYPT/KeyId');
 
                                     if (!$used_key_ids{$keyid}) {
@@ -186,9 +188,9 @@ sub show_dialog_edit {
     sub edit_tabchanged {
         my ($widget, $focus, $page) = @_;
 
-        if ($page == 0) { edit_gen_tabchanged($gui{d}{Edit}{notebookGen}, 0, $gui{d}{Edit}{notebookGen}->get_current_page()); } # Setup initial tab as it'll aleady be open
-        elsif ($page == 1) { edit_sys_tabchanged($gui{d}{Edit}{notebookSys}, 0, $gui{d}{Edit}{notebookSys}->get_current_page()); } # Setup initial tab as it'll aleady be open
-        elsif ($page == 2) { edit_disp_tabchanged($gui{d}{Edit}{notebookDisp}, 0, $gui{d}{Edit}{notebookDisp}->get_current_page()); } # Setup initial tab as it'll aleady be open
+        if ($page == 0) { edit_gen_tabchanged($gui{d}{Edit}{notebookGen}, 0, $gui{d}{Edit}{notebookGen}->get_current_page()); } # Setup initial tab as it'll already be open
+        elsif ($page == 1) { edit_sys_tabchanged($gui{d}{Edit}{notebookSys}, 0, $gui{d}{Edit}{notebookSys}->get_current_page()); } # Setup initial tab as it'll already be open
+        elsif ($page == 2) { edit_disp_tabchanged($gui{d}{Edit}{notebookDisp}, 0, $gui{d}{Edit}{notebookDisp}->get_current_page()); } # Setup initial tab as it'll already be open
         elsif ($page == 3) {
             # There's no notebook on the page to cache, cache it here
             if (!$pagecache{stor}{0}) {
@@ -210,7 +212,7 @@ sub show_dialog_edit {
                 $pagecache{net}{0} = 1;
             }
         }
-        elsif ($page == 6) { edit_io_tabchanged($gui{d}{Edit}{notebookIOPorts}, 0, $gui{d}{Edit}{notebookIOPorts}->get_current_page()); } # Setup initial tab as it'll aleady be open
+        elsif ($page == 6) { edit_io_tabchanged($gui{d}{Edit}{notebookIOPorts}, 0, $gui{d}{Edit}{notebookIOPorts}->get_current_page()); } # Setup initial tab as it'll already be open
         elsif ($page == 7) {
             # There's no notebook on the page to cache, cache it here
             if (!$pagecache{net}{0}) {
