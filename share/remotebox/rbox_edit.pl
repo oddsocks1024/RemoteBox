@@ -75,6 +75,7 @@ sub show_dialog_edit {
             $gui{d}{Edit}{entryNetworkMAC}->set_sensitive(1);
             $gui{d}{Edit}{buttonNetworkMACgen}->set_sensitive(1);
             $gui{d}{Edit}{cboxNetworkAdapter}->set_sensitive(1);
+            $gui{d}{Edit}{gridDispRecording}->set_sensitive(1);
             $gui{d}{Edit}{radioUSB1}->set_sensitive(1);
             $gui{d}{Edit}{radioUSB2}->set_sensitive(1);
             $gui{d}{Edit}{radioUSB3}->set_sensitive(1);
