@@ -113,11 +113,9 @@ our (%gui, $sharedir);
             $osver{$$type{id}}{recommendedHPET} = $$type{recommendedHPET};
             $osver{$$type{id}}{recommendedUSB} = $$type{recommendedUSB};
             $osver{$$type{id}}{recommendedUSBHID} = $$type{recommendedUSBHID};
-            $osver{$$type{id}}{recommendedVirtEx} = $$type{recommendedVirtEx};
             $osver{$$type{id}}{recommendedPAE} = $$type{recommendedPAE};
             $osver{$$type{id}}{recommendedUSBTablet} = $$type{recommendedUSBTablet};
             $osver{$$type{id}}{recommendedHDStorageBus} = $$type{recommendedHDStorageBus};
-            $osver{$$type{id}}{recommendedChipset} = $$type{recommendedChipset};
             $osver{$$type{id}}{recommendedChipset} = $$type{recommendedChipset};
             $osver{$$type{id}}{recommendedFirmware} = $$type{recommendedFirmware};
             $osver{$$type{id}}{recommendedDVDStorageBus} = $$type{recommendedDVDStorageBus};
@@ -417,7 +415,5 @@ sub ip4_add {
     my $ip_int = unpack("N", inet_aton($ip4)) + $val;
     return inet_ntoa(pack("N", $ip_int));
 }
-
-
 
 1;
