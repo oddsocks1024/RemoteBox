@@ -11,7 +11,7 @@ our (%gui);
                                        'This guest has USB attached storage which is not supported by appliances.',
                                        'error'],
                 encdiskpasswd      => ['Encryption Password Mismatch',
-                                       'Disk encyption settings have not been changed because there was a password mismatch.',
+                                       'Disk encryption settings have not been changed because there was a password mismatch.',
                                        'error'],
                 invalidname        => ['Invalid Name',
                                        'An invalid or blank name has been entered.',
@@ -76,7 +76,7 @@ our (%gui);
                                        'warning'],
                 noextensions       => ['VirtualBox Extension Pack',
                                        'This server does not have the Oracle VirtualBox Extension Pack or the VNC Extension Pack installed. ' .
-                                       'You should install the Oracle Extension Pack or VNX Extension Pack.' .
+                                       'You should install the Oracle Extension Pack or VNC Extension Pack.' .
                                        "\n    See URL: https://www.virtualbox.org/wiki/Downloads",
                                        'warning'],
                 noscreenshot       => ['Screenshot Failed',
@@ -145,13 +145,13 @@ our (%gui);
                                        'error']);
 
     sub show_err_msg {
-        my ($key, $surpress, $append) = @_;
+        my ($key, $suppress, $append) = @_;
         my ($title, $body, $type) = @{ $err{$key} };
         $body .= "\n$append" if ($append);
         addrow_msg_log("Error / Warning Dialog:    $title:    $body");
 
-        # Don't show the dialog if it has been surpressed
-        if (!$surpress) {
+        # Don't show the dialog if it has been suppressed
+        if (!$suppress) {
             my $dialog = $gui{d}{Error}{dialog};
             $dialog = $gui{d}{Warning}{dialog} if ($type eq 'warning');
             $dialog = $gui{d}{Info}{dialog} if ($type eq 'info');
