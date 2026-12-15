@@ -156,7 +156,8 @@ our (%gui);
             $dialog = $gui{d}{Warning}{dialog} if ($type eq 'warning');
             $dialog->set_markup("<big><b>$title</b></big>");
             $dialog->set_title($title);
-            # Filter out <> to avoid them being treated as markup
+            # Filter out <> and & to avoid them being treated as markup
+            $body =~ s/&/&amp;/g;
             $body =~ s/\</&lt;/g;
             $body =~ s/\>/&gt;/g;
             $dialog->format_secondary_markup($body);
@@ -173,6 +174,10 @@ sub show_invalid_object_msg {
                "but will require you to reconnect.\n\nAdditional:\n";
     $body .= $append if ($append);
     addrow_msg_log("Error Dialog:    Invalid Object Reference:    $body");
+    # Filter out <> and & to avoid them being treated as markup
+    $body =~ s/&/&amp;/g;
+    $body =~ s/\</&lt;/g;
+    $body =~ s/\>/&gt;/g;
     $gui{d}{InvalidObj}{dialog}->format_secondary_markup($body);
     $gui{d}{InvalidObj}{dialog}->show_all();
     my $response = $gui{d}{InvalidObj}{dialog}->run();
