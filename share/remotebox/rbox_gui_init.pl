@@ -141,7 +141,7 @@ sub build_messageDialogsAll {
     $gui{d}{Error}{dialog}->set_icon(gui_new_pixbuf_from_file('remotebox.png'));
     # General info dialog
     $gui{d}{Info}{dialog} = $newgtk ? Gtk3::MessageDialog->new_with_markup($gui{d}{Main}{win}, 'GTK_DIALOG_MODAL', 'GTK_MESSAGE_INFO', 'GTK_BUTTONS_OK', '<b><big>Info Message Dialog</big></b>') :
-                                      Gtk3::MessageDialog->new($gui{d}{Main}{win}, 'GTK_DIALOG_MODAL', 'GTK_MESSAGE_INFP', 'GTK_BUTTONS_OK', 'Info Message Dialog');
+                                      Gtk3::MessageDialog->new($gui{d}{Main}{win}, 'GTK_DIALOG_MODAL', 'GTK_MESSAGE_INFO', 'GTK_BUTTONS_OK', 'Info Message Dialog');
     $gui{d}{Info}{dialog}->signal_connect('hide' => \&transwin_sens_on, $gui{d}{Info}{dialog});
     $gui{d}{Info}{dialog}->signal_connect('show' => \&transwin_sens_off, $gui{d}{Info}{dialog});
     $gui{d}{Info}{dialog}->set_deletable(FALSE);
