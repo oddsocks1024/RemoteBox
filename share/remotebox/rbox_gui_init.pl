@@ -120,7 +120,7 @@ sub build_dialogAbout {
     $gui{d}{About}{dialog}->signal_connect('show' => \&transwin_sens_off, $gui{d}{Main}{win});
 }
 
-# Build Warning MessageDialog
+# Build Message Dialogs
 sub build_messageDialogsAll {
     # Try to support OS with older perl-gtk3 installs
     # Will miss some info or look more janky but RemoteBox will run
@@ -139,6 +139,13 @@ sub build_messageDialogsAll {
     $gui{d}{Error}{dialog}->signal_connect('show' => \&transwin_sens_off, $gui{d}{Error}{dialog});
     $gui{d}{Error}{dialog}->set_deletable(FALSE);
     $gui{d}{Error}{dialog}->set_icon(gui_new_pixbuf_from_file('remotebox.png'));
+    # General info dialog
+    $gui{d}{Info}{dialog} = $newgtk ? Gtk3::MessageDialog->new_with_markup($gui{d}{Main}{win}, 'GTK_DIALOG_MODAL', 'GTK_MESSAGE_INFO', 'GTK_BUTTONS_OK', '<b><big>Info Message Dialog</big></b>') :
+                                      Gtk3::MessageDialog->new($gui{d}{Main}{win}, 'GTK_DIALOG_MODAL', 'GTK_MESSAGE_INFP', 'GTK_BUTTONS_OK', 'Info Message Dialog');
+    $gui{d}{Info}{dialog}->signal_connect('hide' => \&transwin_sens_on, $gui{d}{Info}{dialog});
+    $gui{d}{Info}{dialog}->signal_connect('show' => \&transwin_sens_off, $gui{d}{Info}{dialog});
+    $gui{d}{Info}{dialog}->set_deletable(FALSE);
+    $gui{d}{Info}{dialog}->set_icon(gui_new_pixbuf_from_file('remotebox.png'));
     # The Remove selected guest dialog
     $gui{d}{RemoveGuest}{dialog} = $newgtk ? Gtk3::MessageDialog->new_with_markup($gui{d}{Main}{win}, 'GTK_DIALOG_MODAL', 'GTK_MESSAGE_WARNING', 'GTK_BUTTONS_NONE', '<b><big>Remove the selected guest?</big></b>') :
                                              Gtk3::MessageDialog->new($gui{d}{Main}{win}, 'GTK_DIALOG_MODAL', 'GTK_MESSAGE_WARNING', 'GTK_BUTTONS_NONE', 'Remove the selected guest?');

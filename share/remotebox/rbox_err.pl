@@ -154,6 +154,7 @@ our (%gui);
         if (!$surpress) {
             my $dialog = $gui{d}{Error}{dialog};
             $dialog = $gui{d}{Warning}{dialog} if ($type eq 'warning');
+            $dialog = $gui{d}{Info}{dialog} if ($type eq 'info');
             $dialog->set_markup("<big><b>$title</b></big>");
             $dialog->set_title($title);
             # Filter out <> and & to avoid them being treated as markup
