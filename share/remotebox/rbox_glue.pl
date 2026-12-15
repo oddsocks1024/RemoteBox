@@ -171,7 +171,7 @@ sub get_imedium_attrs {
     $$href{refresh} = IMedium_refreshState($IMedium) if ($$href{refresh}); # Tell VM to get latest info on media (ie file size)
     $$href{accesserr} = IMedium_getLastAccessError($IMedium) if ($$href{accesserr});
     $$href{name} = IMedium_getName($IMedium) if ($$href{name});
-    $$href{size} = IMedium_getSize($IMedium) if ($$href{size}); # Physical size in bytes
+    $$href{size} = IMedium_getSize($IMedium) if (defined($$href{size})); # Physical size in bytes
     $$href{logsize} = IMedium_getLogicalSize($IMedium) if ($$href{logsize}); # Logical size in bytes
     $$href{machineids} = [IMedium_getMachineIds($IMedium)] if ($$href{machineids}); # Machine IDs associated with media
     $$href{children} = [IMedium_getChildren($IMedium)] if ($$href{children}); # Children of media
