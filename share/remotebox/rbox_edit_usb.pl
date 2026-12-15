@@ -194,9 +194,14 @@ sub usb_move_filter {
     my $pos = 0;
     my $filref = getsel_list_usbfilters();
 
-    if ($widget eq $gui{d}{Edit}{buttonUSBUp} and $$filref{Position} > 0) { $pos = -1; }
-    elsif ($widget eq $gui{d}{Edit}{buttonUSBDown}) { $pos = 1; }
+    if ($widget eq $gui{d}{Edit}{buttonUSBUp} and $$filref{Position} > 0) {
+        $pos = -1;
+    }
+    elsif ($widget eq $gui{d}{Edit}{buttonUSBDown}) {
+        $pos = 1;
+    }
 
+    return if !$pos;
     my $IUSBDeviceFilter = IUSBDeviceFilters_removeDeviceFilter($vmc{USBFilters}, $$filref{Position});
     IUSBDeviceFilters_insertDeviceFilter($vmc{USBFilters}, $$filref{Position} + $pos, $IUSBDeviceFilter);
     fill_list_usbfilters($vmc{IMachine});
