@@ -168,15 +168,15 @@ sub vmm_move_broker {
     my $mediumref;
 
     if ($page == 0) {
-        my $mediumref = getsel_list_vmmhd();
+        $mediumref = getsel_list_vmmhd();
         show_dialog_vmm_move($mediumref, 'HardDisk');
     }
     elsif ($page == 1) {
-        my $mediumref = getsel_list_vmmdvd();
+        $mediumref = getsel_list_vmmdvd();
         show_dialog_vmm_move($mediumref, 'DVD');
     }
     else {
-        my $mediumref = getsel_list_vmmfloppy();
+        $mediumref = getsel_list_vmmfloppy();
         show_dialog_vmm_move($mediumref, 'Floppy');
     }
 }
