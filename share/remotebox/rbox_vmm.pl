@@ -464,12 +464,13 @@ sub show_dialog_create_hd {
     $gui{d}{CreateHD}{sbSize}->set_value(8192.00);
 
     do {
-        $gui{d}{CreateHD}{dialog}->show_all();
         my $response = $gui{d}{CreateHD}{dialog}->run();
 
         if ($response eq 'ok') {
             # No validation needed on other entries
-            if (!$gui{d}{CreateHD}{entryImage}->get_text()) { show_err_msg('invalidname', 0); }
+            if (!$gui{d}{CreateHD}{entryImage}->get_text()) {
+                show_err_msg('invalidname', 0);
+            }
             else {
                 $gui{d}{CreateHD}{dialog}->hide;
                 my ($vol, $dir, $file) = rsplitpath($gui{d}{CreateHD}{entryImage}->get_text());
@@ -490,7 +491,9 @@ sub show_dialog_create_hd {
                 &{$$data{callback}}($gui{d}{CreateHD}, {IMedium => $IMedium, type => 'HardDisk'}) if ($$data{callback});
             }
         }
-        else { $gui{d}{CreateHD}{dialog}->hide; }
+        else {
+            $gui{d}{CreateHD}{dialog}->hide;
+        }
 
     } until (!$gui{d}{CreateHD}{dialog}->get_visible());
 }

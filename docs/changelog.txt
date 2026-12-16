@@ -7,6 +7,8 @@
   wouldn't save due to blocking a signal instead of unblocking
 - Fixed a caching issue when editing guest settings. The caching for USB and
   Shared Folders were incorrectly based on the networking settings cache
+- Fixed being able to select split into 2GB files for formats which don't
+  support it, when creating a new disk in the VMM
 - Improved native Windows Support - (Thanks denis-ftc-denisov)
 
 
