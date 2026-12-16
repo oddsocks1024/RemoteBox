@@ -153,13 +153,16 @@ sub vmm_rem {
 sub vmm_compact {
     my $hdref = getsel_list_vmmhd();
     my $MediumState = IMedium_refreshState($$hdref{IMedium});
-    if ($MediumState eq 'Created') {
-        my $IProgress = IMedium_compact($$hdref{IMedium});
+    my $IProgress = ($MediumState eq 'Created') ? IMedium_compact($$hdref{IMedium}) : 0;
+
+    if ($IProgress) {
         show_progress_window($IProgress, 'Compacting hard disk', $gui{pb}{ProgressMediaResize}) if ($IProgress);
         addrow_msg_log("Compacted disk image $$hdref{Name}");
         fill_list_vmmhd();
     }
-    else { show_err_msg('compactmedium', 0, "\nMedium: $$hdref{Name}\nCurrent State: $MediumState"); }
+    else {
+        show_err_msg('compactmedium', 0, "\nMedium: $$hdref{Name}\nCurrent State: $MediumState")
+    }
 }
 
 # Move a medium to a new location
