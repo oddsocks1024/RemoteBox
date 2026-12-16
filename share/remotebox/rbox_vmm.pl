@@ -108,7 +108,7 @@ sub vmm_release {
     else { fill_list_vmmfloppy(); }
 }
 
-# Remove Hard Drive
+# Remove or delete a hard disk
 sub vmm_rem {
     my $page = $gui{d}{VMM}{notebook}->get_current_page();
 
@@ -120,14 +120,16 @@ sub vmm_rem {
 
         if ($response eq '1') { # Deletes Disk (not cancellable)
             my $MediumState = IMedium_refreshState($$hdref{IMedium});
+            my $IProgress = ($MediumState eq 'Created' or $MediumState eq 'Inaccessible') ? IMedium_deleteStorage($$hdref{IMedium}) : 0;
 
-            if ($MediumState eq 'Created' or $MediumState eq 'Inaccessible') {
-                my $IProgress = IMedium_deleteStorage($$hdref{IMedium});
+            if ($IProgress) {
                 show_progress_window($IProgress, 'Deleting hard disk', $gui{pb}{ProgressMediaDelete});
                 addrow_msg_log("Deleted hard disk $$hdref{Name}.");
                 fill_list_vmmhd();
             }
-            else { show_err_msg('deletemedium', 0, "\nMedium: $$hdref{Name}"); }
+            else {
+                show_err_msg('deletemedium', 0, "\nMedium: $$hdref{Name}");
+            }
         }
         elsif ($response eq '2') { # Removes Disk
             IMedium_close($$hdref{IMedium});
