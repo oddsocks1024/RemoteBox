@@ -338,7 +338,7 @@ sub newgen_osfam {
     {
         my $iter = $gui{d}{New}{lstoreVersion}->append();
         $gui{d}{New}{lstoreVersion}->set($iter, [0, 1, 2, 3], [$$osver{$ver}{description}, $ver, $$osver{$ver}{platformArchitecture}, $$osver{$ver}{icon}]);
-        $combover->set_active_iter($iter) if ($ver eq 'Windows10_64' | $ver eq 'Fedora_64' | $ver eq 'Solaris11_64' | $ver eq 'FreeBSD_64' | $ver eq 'DOS');
+        $combover->set_active_iter($iter) if ($ver eq 'Windows10_64' || $ver eq 'Fedora_64' || $ver eq 'Solaris11_64' || $ver eq 'FreeBSD_64' || $ver eq 'DOS');
     }
 
     $combover->set_active(0) if ($combover->get_active() == -1);
