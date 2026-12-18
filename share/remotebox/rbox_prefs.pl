@@ -398,15 +398,19 @@ sub show_dialog_edithon {
         }
     }
 
-    $gui{d}{HON}{checkEnableDHCP}->signal_connect('toggled' => \&vbprefs_hon_dhcp_toggle, $IDHCPServer);
+    my $checkEnableDHCPSignal = $gui{d}{HON}{checkEnableDHCP}->signal_connect('toggled' => \&vbprefs_hon_dhcp_toggle, $IDHCPServer);
     $gui{d}{HON}{entryIPV4Addr}->set_text(IHostNetworkInterface_getIPAddress($$ifref{IHostNetworkInterface}));
     $gui{d}{HON}{entryIPV4Netmask}->set_text(IHostNetworkInterface_getNetworkMask($$ifref{IHostNetworkInterface}));
     $gui{d}{HON}{entryIPV6Addr}->set_text(IHostNetworkInterface_getIPV6Address($$ifref{IHostNetworkInterface}));
     $gui{d}{HON}{entryIPV6Netmask}->set_text(IHostNetworkInterface_getIPV6NetworkMaskPrefixLength($$ifref{IHostNetworkInterface}));
     $gui{d}{HON}{gridDHCP}->set_sensitive($gui{d}{HON}{checkEnableDHCP}->get_active());
 
-    if (!$IDHCPServer or !bl(IDHCPServer_getEnabled($IDHCPServer))) { $gui{d}{HON}{checkEnableDHCP}->set_active(0); }
-    else { $gui{d}{HON}{checkEnableDHCP}->set_active(1); }
+    if (!$IDHCPServer or !bl(IDHCPServer_getEnabled($IDHCPServer))) {
+        $gui{d}{HON}{checkEnableDHCP}->set_active(0);
+    }
+    else {
+        $gui{d}{HON}{checkEnableDHCP}->set_active(1);
+    }
 
     do {
         $gui{d}{HON}{dialog}->show_all();
@@ -469,9 +473,14 @@ sub show_dialog_edithon {
                 fill_list_vbprefshon();
             }
         }
-        else { $gui{d}{HON}{dialog}->hide(); }
+        else {
+            $gui{d}{HON}{dialog}->hide();
+        }
 
     } until (!$gui{d}{HON}{dialog}->get_visible());
+
+    # Detach the signal so they don't accumulate when the dialog is opened
+    $gui{d}{HON}{checkEnableDHCP}->signal_handler_disconnect($checkEnableDHCPSignal) if ($checkEnableDHCPSignal);
 }
 
 sub vbprefs_reset {
