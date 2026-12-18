@@ -294,7 +294,7 @@ sub create_new_dskimg_clone {
         addrow_msg_log("Copied or cloned disk image to new file: $imgfile");
     }
 
-    Gtk3::main_iteration while Gtk3::events_pending;
+    Gtk3::main_iteration() while Gtk3::events_pending();
     return $IMedium;
 }
 
@@ -322,7 +322,7 @@ sub create_new_dskimg {
         addrow_msg_log("Created new disk image: $imgfile");
     }
 
-    Gtk3::main_iteration while Gtk3::events_pending;
+    Gtk3::main_iteration() while Gtk3::events_pending();
     return $IMedium;
 }
 
