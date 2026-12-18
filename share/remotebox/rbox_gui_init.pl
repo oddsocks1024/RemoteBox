@@ -3805,7 +3805,7 @@ sub set_pointer {
         if ($pointer) { $gdkwindow->set_cursor(Gtk3::Gdk::Cursor->new($pointer)); }
         else {$gdkwindow->set_cursor(undef); }
     }
-    Gtk3::main_iteration while Gtk3::events_pending;
+    Gtk3::main_iteration() while Gtk3::events_pending();
 }
 
 sub handle_bioslogofilechooser {

@@ -206,7 +206,7 @@ sub show_progress_window {
     $gui{d}{Progress}{bar}->set_text(''); # Reset text so its not cached from a previous call
     $gui{d}{Progress}{bar}->set_fraction(0); # Reset fraction back to 0
     (IProgress_getCancelable($IProgress) eq 'true') ? $gui{d}{Progress}{buttonCancel}->show() : $gui{d}{Progress}{buttonCancel}->hide();
-    Gtk3::main_iteration while Gtk3::events_pending;
+    Gtk3::main_iteration() while Gtk3::events_pending();
 
     $timer = Glib::Timeout->add(1000,
         sub {
@@ -239,7 +239,7 @@ sub show_progress_window {
     $gui{d}{Progress}{dialog}->hide();
     Glib::Source->remove($timer) if ($timer);
     IProgress_cancel($IProgress) if ($response ne 'ok');
-    Gtk3::main_iteration while Gtk3::events_pending;
+    Gtk3::main_iteration() while Gtk3::events_pending();
     return $resultcode;
 }
 
