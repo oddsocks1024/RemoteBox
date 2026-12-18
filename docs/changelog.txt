@@ -10,6 +10,8 @@
 - Fixed being able to select split into 2GB files for formats which don't
   support it, when creating a new disk in the VMM
 - Improved native Windows Support - (Thanks denis-ftc-denisov)
+- Security Fix: Redact password in Message Log if %P is used with the
+  remote display connection
 
 
 3.7 (24 Aug 2025)

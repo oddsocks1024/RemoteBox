@@ -724,12 +724,14 @@ sub open_remote_display {
             $dispcmd =~ s/%p/$$IVRDEServerInfo{port}/g;
             $dispcmd =~ s/%n/$$gref{Name}/g;
             $dispcmd =~ s/%o/$$gref{Os}/g;
-            $dispcmd =~ s/%U/$user/g;
-            $dispcmd =~ s/%P/$pass/g;
             $dispcmd =~ s/%X/$prefs{AUTOHINTDISPX}/g;
             $dispcmd =~ s/%Y/$prefs{AUTOHINTDISPY}/g;
             $dispcmd =~ s/%D/$prefs{AUTOHINTDISPD}/g;
-            addrow_msg_log("Request sent to open the display of $$gref{Name} at address $dst:$$IVRDEServerInfo{port}", $dispcmd);
+            $dispcmd =~ s/%U/$user/g;
+            my $safedispcmd = $dispcmd;
+            $dispcmd =~ s/%P/$pass/g;
+            $safedispcmd =~ s/%P/*****/;
+            addrow_msg_log("Request sent to open the display of $$gref{Name} at address $dst:$$IVRDEServerInfo{port}", $safedispcmd);
             # The client must run in the background or the GUI blocks until it exits.
             # On Windows, system(1, ...) starts a process without waiting for it.
             ($^O =~ m/MSWin/) ? system(1, $dispcmd) : system("$dispcmd &");
