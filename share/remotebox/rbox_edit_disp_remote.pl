@@ -46,7 +46,15 @@ sub disp_rem_ports {
     $ports =~ s/-+/-/g;
     $ports =~ s/,+/,/g;
     $ports =~ s/(?<!\d)[,-]|[,-](?!\d)//g;
-    IVRDEServer_setVRDEProperty($vmc{IVRDEServer}, 'TCP/Ports', $ports) if ($ports);
+    $ports =~ s/\b(\d{5})\d+/$1/g;
+
+    if ($ports =~ /\A\d+(?:-\d+)?(?:,\d+(?:-\d+)?)*\z/ && !grep { $_ > 65535 } ($ports =~ /\d+/g)) {
+        IVRDEServer_setVRDEProperty($vmc{IVRDEServer}, 'TCP/Ports', $ports);
+    }
+    else {
+        addrow_msg_log('WARNING: Port settings for the RDP/VNC server were not applied, due to invalid values')
+    }
+
     return 0;
 }
 
