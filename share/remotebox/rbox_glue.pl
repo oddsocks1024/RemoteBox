@@ -381,9 +381,10 @@ sub strim {
     return $str;
 }
 
+# Generate a random UUID but does not need to be crypto safe
 sub generate_uuid {
     my $time = int(gettimeofday() * 1000000);
-    my $random = unpack('H*', pack('L*', rand(), rand(), rand(), rand()));
+    my $random = unpack('H*', pack('L*', int(rand(2**32)), int(rand(2**32)), int(rand(2**32)), int(rand(2**32))));
     my $md5 = Digest::MD5->new;
     $md5->add($time . $random);
     my $digest = $md5->hexdigest;
