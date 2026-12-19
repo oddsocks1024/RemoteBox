@@ -122,9 +122,8 @@ sub net_generic_properties {
         $iter_e = ($linenum == ($count - 1)) ? $textbuffer->get_end_iter() : $textbuffer->get_iter_at_line($linenum + 1);
         my $line = $textbuffer->get_text($iter_s, $iter_e, 0);
         chomp($line);
-        $line =~ m/^(.*)=(.*)$/; # match against equals
-        my $key = $1;
-        my $value = $2;
+        next unless $line =~ m/^(.*)=(.*)$/; # match against equals
+        my ($key, $value) = ($1, $2);
         $line = strim($line);
         INetworkAdapter_setProperty($INetworkAdapter, $key, $value) if ($key and $value);
     }
