@@ -406,7 +406,8 @@ sub show_dialog_exportappl {
     } until (!$gui{d}{ExportAppl}{dialog}->get_visible());
 }
 
-sub show_dialog_snap_details {
+# Displays the properties to edit, for an existing snapshot
+sub show_dialog_snapshot_properties {
     my $snapref = getsel_list_snapshots();
 
     if ($$snapref{ISnapshot}) { # This is needed in case a user double clicks on "Current State" which is not a real snapshot
@@ -424,7 +425,9 @@ sub show_dialog_snap_details {
     }
 }
 
+# Displays a diaglog for taking a snapshot
 sub show_dialog_snapshot {
+    my ($widget, $type) = @_;
     $gui{d}{Snapshot}{Name}->set_text('Snapshot');
     $gui{d}{Snapshot}{tbDescription}->set_text('');
     my $response = $gui{d}{Snapshot}{dialog}->run();

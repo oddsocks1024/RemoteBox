@@ -3706,12 +3706,12 @@ sub build_winMain {
     $gui{d}{Main}{treeviewDetails}->signal_connect('row-collapsed' => \&collapse_details_row);
     $gui{d}{Main}{treeviewDetails}->signal_connect('row-expanded' => \&expand_details_row);
     $gui{d}{Main}{checkbuttonDetails}->signal_connect('toggled' => \&extended_details);
-    $gui{d}{Main}{treeviewSnap}->signal_connect('row-activated' => \&show_dialog_snap_details);
+    $gui{d}{Main}{treeviewSnap}->signal_connect('row-activated' => \&show_dialog_snapshot_properties);
     $signal{Main_treeviewSnap_cursorChanged} = $gui{d}{Main}{treeviewSnap}->signal_connect('cursor-changed' => \&onsel_list_snapshots);
     $gui{d}{Main}{buttonTakeSnap}->signal_connect('clicked' => \&show_dialog_snapshot);
     $gui{d}{Main}{buttonDelSnap}->signal_connect('clicked' => \&delete_snapshot);
     $gui{d}{Main}{buttonRestoreSnap}->signal_connect('clicked' => \&restore_snapshot);
-    $gui{d}{Main}{buttonDetailsSnap}->signal_connect('clicked' => \&show_dialog_snapshot);
+    $gui{d}{Main}{buttonDetailsSnap}->signal_connect('clicked' => \&show_dialog_snapshot_properties);
     $gui{d}{Main}{buttonCloneSnap}->signal_connect('clicked' => \&show_dialogClone);
     $gui{d}{Main}{buttonRefreshSnap}->signal_connect('clicked' => \&fill_list_snapshots);
     $gui{d}{Main}{win}->signal_connect('delete-event' => \&quit_remotebox);
