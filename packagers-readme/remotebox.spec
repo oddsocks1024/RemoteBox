@@ -27,6 +27,7 @@ Requires:       perl-File-Which
 Requires:       perl-FindBin
 Requires:       perl-Gtk3
 Requires:       perl-Regexp-Common
+Requires:       perl-String-ShellQuote
 Requires:       perl-Time-HiRes
 Requires:       freerdp
 

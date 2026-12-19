@@ -1,20 +1,22 @@
 3.8
 ---
-- Improved native Windows Support - (Thanks denis-ftc-denisov)
+- Improved: Native windows support updated - (Thanks denis-ftc-denisov)
 - Fixed: In VB 7.2.6 RDP extension name changed. Use new extension name to fix
   extension pack not installed errors
-- Fixed duplicate menu warning (Thanks denis-ftc-denisov and David Guru)
-- Fixed regression, when setting the snapshot folder manually the contents
-  wouldn't save due to blocking a signal instead of unblocking
-- Fixed a caching issue when editing guest settings. The caching for USB and
+- Fixed: Duplicate menu warning (Thanks denis-ftc-denisov and David Guru)
+- Fixed Regression: When setting the snapshot folder manually, the contents
+  wouldn't save due to a signal being blocked instead of unblocked
+- Fixed: Caching issue when editing guest settings. The caching for USB and
   Shared Folders were incorrectly based on the networking settings cache
-- Fixed being able to select split into 2GB files for formats which don't
+- Fixed: Being able to select split into 2GB files for formats which don't
   support it, when creating a new disk in the VMM
-- Fixed regression which was causing the properties dialog for a snapshot
-  to actually take a new snapshot
+- Fixed Regression: Selecting snapshot properties was actually creating a
+  new function due to the wrong dialog being called
 - Security Fix: Redact password in Message Log if %P is used with the
   remote display connection
-
+- Security Fix: Help prevent shell injection by using use String::ShellQuote
+  IMPORTANT: This is a new dependency which must be installed before using
+  this version of remotebox
 
 3.7 (24 Aug 2025)
 -----------------

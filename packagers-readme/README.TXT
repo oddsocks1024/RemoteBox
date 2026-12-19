@@ -29,6 +29,7 @@ RemoteBox has the following software dependencies:
 * perl-Gtk3 perl modules
 * Regexp-Common perl modules
 * File Which perl modules
+* String::ShellQuote perl module
 
 * FreeRDP (default) or rdesktop (or TigerVNC for systems only support VNC servers)
     - RemoteBox will function (except remote display) without an RDP/VNC client but

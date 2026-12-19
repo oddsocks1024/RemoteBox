@@ -2,6 +2,7 @@
 use strict;
 use warnings;
 use Gtk3;
+use String::ShellQuote qw(shell_quote);
 
 our (%gui, %prefs, $endpoint, $fault);
 my %cmdopts=();
@@ -723,14 +724,19 @@ sub open_remote_display {
             my ($user, $pass) = ($gui{d}{Connect}{entryUser}->get_text(), $gui{d}{Connect}{entryPass}->get_text());
             $dst =~ s/^.*:\/\///;
             $dst =~ s/:\d+$//;
-            $dispcmd =~ s/%h/$dst/g;
-            $dispcmd =~ s/%p/$$IVRDEServerInfo{port}/g;
-            $dispcmd =~ s/%n/$$gref{Name}/g;
-            $dispcmd =~ s/%o/$$gref{Os}/g;
-            $dispcmd =~ s/%X/$prefs{AUTOHINTDISPX}/g;
-            $dispcmd =~ s/%Y/$prefs{AUTOHINTDISPY}/g;
-            $dispcmd =~ s/%D/$prefs{AUTOHINTDISPD}/g;
-            $dispcmd =~ s/%U/$user/g;
+
+            my %subst = (
+                '%h' => shell_quote($dst // ''),
+                '%p' => shell_quote($$IVRDEServerInfo{port} // ''),
+                '%n' => shell_quote($$gref{Name} // ''),
+                '%o' => shell_quote($$gref{Os} // ''),
+                '%X' => shell_quote($prefs{AUTOHINTDISPX} // ''),
+                '%Y' => shell_quote($prefs{AUTOHINTDISPY} // ''),
+                '%D' => shell_quote($prefs{AUTOHINTDISPD} // ''),
+                '%U' => shell_quote($user // '')
+            );
+
+            $dispcmd =~ s/(%[hpnoXYDU])/$subst{$1}/g;
             my $safedispcmd = $dispcmd;
             $dispcmd =~ s/%P/$pass/g;
             $safedispcmd =~ s/%P/*****/;
