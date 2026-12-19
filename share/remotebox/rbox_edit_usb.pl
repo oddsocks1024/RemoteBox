@@ -138,7 +138,7 @@ sub usb_add_zero_filter {
     my $pos = 0;
 
     # Determine position for new filter, based on whether one is selected or not
-    $pos = $$filref{Position} + 1 if ($$filref{Position});
+    $pos = $$filref{Position} + 1 if defined($$filref{Position});
     my $IUSBDeviceFilter = IUSBDeviceFilters_createDeviceFilter($vmc{USBFilters}, 'New Filter ' . int(rand(999999)));
     IUSBDeviceFilter_setActive($IUSBDeviceFilter, 1);
     IUSBDeviceFilters_insertDeviceFilter($vmc{USBFilters}, $pos, $IUSBDeviceFilter);
@@ -150,7 +150,7 @@ sub usb_add_filter {
     my $filref = getsel_list_usbfilters();
     my $pos = 0;
     # Determine position for new filter, based on whether one is selected or not
-    $pos = $$filref{Position} + 1 if ($$filref{Position});
+    $pos = $$filref{Position} + 1 if defined($$filref{Position});
     my $IHostUSBDevice = IHost_findUSBDeviceById($vmc{IHost}, $usbid);
     my %usbdevice = (vendorId     => sprintf('%04X', IUSBDevice_getVendorId($IHostUSBDevice)),
                      productId    => sprintf('%04x', IUSBDevice_getProductId($IHostUSBDevice)),
