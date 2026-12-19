@@ -12,24 +12,31 @@ sub init_edit_io_serial {
     my $mode = ISerialPort_getHostMode($ISerialPort);
     $gui{d}{Edit}{checkIOSerial}->set_active(bl(ISerialPort_getEnabled($ISerialPort)));
     $gui{d}{Edit}{gridIOSerial}->set_sensitive($gui{d}{Edit}{checkIOSerial}->get_active()); # Ghost/Unghost other widgets based on serial enabled
-    $gui{d}{Edit}{checkIOSerialpipe}->set_active(!bl(ISerialPort_getServer($ISerialPort)));
     $gui{d}{Edit}{entryIOSerialpath}->set_text(ISerialPort_getPath($ISerialPort));
     $gui{d}{Edit}{entryIOSerialirq}->set_text($irq);
     $gui{d}{Edit}{entryIOSerialio}->set_text($ioport);
     $gui{d}{Edit}{entryIOSerialirq}->set_sensitive(0);
     $gui{d}{Edit}{entryIOSerialio}->set_sensitive(0);
 
-    if ($irq == 4 and uc($ioport) eq '3F8') { $gui{d}{Edit}{cboxIOSerialnum}->set_active(0); }
-    elsif ($irq == 3 and uc($ioport) eq '2F8') { $gui{d}{Edit}{cboxIOSerialnum}->set_active(1); }
-    elsif ($irq == 4 and uc($ioport) eq '3E8') { $gui{d}{Edit}{cboxIOSerialnum}->set_active(2); }
-    elsif ($irq == 3 and uc($ioport) eq '2E8') { $gui{d}{Edit}{cboxIOSerialnum}->set_active(3); }
+    if ($irq == 4 and uc($ioport) eq '3F8') {
+        $gui{d}{Edit}{cboxIOSerialnum}->set_active(0);
+    }
+    elsif ($irq == 3 and uc($ioport) eq '2F8') {
+        $gui{d}{Edit}{cboxIOSerialnum}->set_active(1);
+    }
+    elsif ($irq == 4 and uc($ioport) eq '3E8') {
+        $gui{d}{Edit}{cboxIOSerialnum}->set_active(2);
+    }
+    elsif ($irq == 3 and uc($ioport) eq '2E8') {
+        $gui{d}{Edit}{cboxIOSerialnum}->set_active(3);
+    }
     else {
         $gui{d}{Edit}{cboxIOSerialnum}->set_active(4);
         $gui{d}{Edit}{entryIOSerialirq}->set_sensitive(1);
         $gui{d}{Edit}{entryIOSerialio}->set_sensitive(1);
     }
 
-    $gui{d}{Edit}{checkIOSerialpipe}->set_active(bl(ISerialPort_getServer($ISerialPort))); # Setting the pipe MUST come before setting the mode
+    $gui{d}{Edit}{checkIOSerialpipe}->set_active(!bl(ISerialPort_getServer($ISerialPort))); # Setting the pipe MUST come before setting the mode
     combobox_set_active_text($gui{d}{Edit}{cboxIOSerialmode}, $mode, 0);
     combobox_set_active_text($gui{d}{Edit}{cboxIOSerialuart}, ISerialPort_getUartType($ISerialPort), 1);
     set_pointer($gui{d}{Edit}{dialog});
