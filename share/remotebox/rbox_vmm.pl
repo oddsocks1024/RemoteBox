@@ -158,12 +158,20 @@ sub vmm_compact {
     my $IProgress = ($MediumState eq 'Created') ? IMedium_compact($$hdref{IMedium}) : 0;
 
     if ($IProgress) {
-        show_progress_window($IProgress, 'Compacting hard disk', $gui{pb}{ProgressMediaResize}) if ($IProgress);
-        addrow_msg_log("Compacted disk image $$hdref{Name}");
-        fill_list_vmmhd();
+        my $rc = show_progress_window($IProgress, 'Compacting hard disk', $gui{pb}{ProgressMediaResize});
+
+        if ($rc == 0 and IProgress_getCompleted($IProgress) eq 'true') {
+            addrow_msg_log("Compacted disk image $$hdref{Name}");
+            fill_list_vmmhd();
+        }
+        else {
+            my $IVirtualBoxErrorInfo = IProgress_getErrorInfo($IProgress);
+            my $errtext = IVirtualBoxErrorInfo_getText($IVirtualBoxErrorInfo);
+            show_err_msg('compactmedium', 0, "$errtext")
+        }
     }
     else {
-        show_err_msg('compactmedium', 0, "\nMedium: $$hdref{Name}\nCurrent State: $MediumState")
+        show_err_msg('compactmediumstate', 0, "\nMedium: $$hdref{Name}\nCurrent State: $MediumState")
     }
 }
 
@@ -261,12 +269,26 @@ sub show_dialog_vmm_move {
 
     if ($response eq 'ok') {
         my $IProgress = IMedium_moveTo($$mediumref{IMedium}, $gui{d}{MoveMedium}{entryDst}->get_text());
-        show_progress_window($IProgress, 'Moving medium', $gui{pb}{ProgressMediaMove}) if ($IProgress); # Note: An $IProgress is not always returned for move operations are some are very quick
-        addrow_msg_log('Moved medium ' . $$mediumref{Location} . ' to ' . $gui{d}{MoveMedium}{entryDst}->get_text());
 
-        if ($devicetype eq 'HardDisk') { fill_list_vmmhd(); }
-        elsif ($devicetype eq 'DVD') { fill_list_vmmdvd(); }
-        else { fill_list_vmmfloppy(); }
+        if ($IProgress) {
+            my $rc = show_progress_window($IProgress, 'Moving medium', $gui{pb}{ProgressMediaMove});
+            addrow_msg_log('Moved medium ' . $$mediumref{Location} . ' to ' . $gui{d}{MoveMedium}{entryDst}->get_text());
+
+            if ($devicetype eq 'HardDisk') {
+                fill_list_vmmhd();
+            }
+            elsif ($devicetype eq 'DVD') {
+                fill_list_vmmdvd();
+            }
+            else {
+                fill_list_vmmfloppy();
+            }
+        }
+        else {
+            my $IVirtualBoxErrorInfo = IProgress_getErrorInfo($IProgress);
+            my $errtext = IVirtualBoxErrorInfo_getText($IVirtualBoxErrorInfo);
+            show_err_msg('movemedium', 0, "$errtext")
+        }
     }
 }
 
